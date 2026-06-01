@@ -1,0 +1,1005 @@
+<!doctype html>
+<html>
+    <head>
+        <title>IPL 2026 Player Cards</title>
+       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+       <style>
+        :root {
+            --csk: #fdb913;
+            --mi: #004f91;
+            --rcb: #ec1c24;
+            --kkr:#3a225d;
+            --dc: #004c93;
+            --srh: #fb643e;
+            --pbks:#aa4545;
+            --rr:#2d4d9d;
+            --lsg:#42aadd;
+            --gt:#1B2133;
+        }
+        *{
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family:'Segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body{
+            background-color: #0000009c;
+            background-image: url("team-logo/stadium.png");
+            background-size:cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .bgwrapper{
+            background-color: #0000009c;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+            }
+          .slider-container{
+            width: 100%;
+            max-width: 1200px;
+            position: relative;
+          }
+          .slider-title {
+            text-align:center;
+            margin-bottom: 2rem;
+            color: #fff;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+          }
+          .team-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+          }
+          .team-tab{
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 30px;
+            background: #f0f0f0;
+            color: #333;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            min-width: 80px;
+            text-align:center;
+            font-size: 0.9rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          }
+          .team-tab:hover{
+          transform: translateY(-3px);
+          box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+          }
+
+          .team-tab.active{
+            color: white;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);           
+          }
+        .team-tab[data-team="all"].active {
+        background: #555;
+        }
+
+        .team-tab[data-team="csk"].active {
+            background: var(--csk);
+        }
+
+        .team-tab[data-team="mi"].active {
+            background: var(--mi);
+        }
+
+        .team-tab[data-team="rcb"].active {
+            background: var(--rcb);
+        }
+
+        .team-tab[data-team="kkr"].active {
+            background: var(--kkr);
+        }
+
+        .team-tab[data-team="dc"].active {
+            background: var(--dc);
+        }
+
+        .team-tab[data-team="srh"].active {
+            background: var(--srh);
+        }
+
+        .team-tab[data-team="pbks"].active {
+            background: var(--pbks);
+        }
+
+        .team-tab[data-team="rr"].active {
+        background: var(--rr);
+        }
+       
+        .team-tab[data-team="lsg"].active {
+            background: var(--lsg);
+        }
+
+        .team-tab[data-team="gt"].active {
+            background: var(--gt);
+        }
+
+        .slider-wrapper{
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: background-color 0.5s ease;
+            height: 700px;
+        }
+
+        .slider{
+            display:flex;
+            height: 100%;
+            width: 100%;
+            transition: transform 0.6s cubic-bezier(0.16, 1 , 0.3, 1);
+        }
+
+        .player-card{
+            min-width: 100%;
+            padding: 2.5rem;
+            display:flex;
+            flex-direction: column;
+            align-items:center;
+            justify-content: center;
+            position: relative;
+            color:white;
+            text-align:center;
+            height: 100%;
+            overflow:visible;
+        }
+
+        .player-card::before {
+            content: '';
+            position:absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height:100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 100%);
+            z-index: 1;
+        }
+
+        .player-image{
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            margin-bottom: 1.5rem;
+            z-index: 2;
+            background-color: #eaeaea;
+            transition: all 0.4s ease;
+        }
+
+        .player-card.active .player-image {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .team-logo{
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 70px;
+            height: 70px;
+            background-color: #fff;
+            border-radius: 50%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(0,0,0,0.4));
+            z-index:2;
+        }
+
+        .player-name{
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+            z-index:2;
+            letter-spacing:0.5px;
+        }
+
+        .player-team{
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight:600;
+            z-index: 2;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            opacity: 0.9;
+        }
+
+        .player-stats-grid{
+            display:grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            width:100%;
+            max-width: 600px;
+            margin-bottom: 1.5rem;
+            z-index: 2;
+        }
+
+        .stat-item{
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1rem;
+            border-radius: 12px;
+            backdrop-filter: blur(8px);
+            display:flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label{
+            font-size: 0.85rem;
+            text-align:center;
+            opacity: 0.9;
+        }
+
+        .player-matches{
+            width: 100%;
+            max-width: 600px;
+            min-height: 150px;
+            overflow-y:auto;
+            margin-bottom: 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 0.8rem;
+            backdrop-filter:blur(5px);
+            z-index: 2;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .match-header{
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem;
+            font-weight:700;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .match-item{
+            display:flex;
+            justify-content: space-between;
+            padding: 0.6rem 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size:  0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .match-item:hover{
+            background: rgba(255,255,255,0.1);
+        }
+
+        .match-item:last-child{
+            border-bottom: none;
+        }
+
+        .match-opponent{
+            flex: 1;
+            text-align: left;
+            padding-left: 0.5rem;
+        }
+
+        .match-stats {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .match-stat{
+            min-width: 40px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .player-desc{
+            max-width: 80%;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            z-index: 2;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .slider-controls{
+            display:flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+            gap: 2rem;
+        }
+
+        .slider-btn{
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: #333;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slider-btn::after{
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .slider-btn:hover{
+            transform:scale(1.1);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+        
+        .slider-btn:hover::after{
+            transform: translateX(100%);
+        }
+
+        .slider-btn:active{
+            transform: scale(0.95);
+        }
+
+        .slider-dots{
+            display:flex;
+            gap:0.8rem;
+        }
+
+        .dot{
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .dot.active{
+            background: #333;
+            transform:  scale(1.3);
+        }
+
+        .no-players{
+            width: 100%;
+            height: 100%;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: #333;
+            background: white;
+            z-index: 2;
+        }
+
+        .player-matches::-webkit-scrollbar{
+            width:8px;
+            height:8px;
+        }
+
+        .player-matches::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+
+        .player-matches::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+        }
+
+        .player-matches::-webkit-scrollbar-thumb:hover{
+            background:rgba(255,255,255,0.5);
+        }
+
+        @media (max-width: 992px) {
+            .player-stats-grid{
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .slider-wrapper{
+                height: 700px;
+            }
+        }
+
+        @media(max-width: 768px){
+            .slider-title{
+                font-size: 2rem;
+            }
+            .team-tabs{
+                gap:0.5rem;
+            }
+
+            .team-tab{
+                padding: 0.5rem 0.8rem;
+                font-size:0.8rem;
+                min-width: 60px;
+            }
+
+            .player-card{
+                padding: 2rem 1.5rem;
+            }
+
+            .player-image{
+                width: 140px;
+                height: 140px;
+            }
+
+            .player-name{
+                font-size: 1.7rem;
+            }        
+
+            .team-logo{
+            width: 50px;
+            height: 50px;
+            }
+            
+            .slider-wrapper{
+            height: 650px;
+            }
+
+            .stat-value{
+                font-size: 1.3rem;
+            }
+        }
+         
+         @media(max-width: 576px){
+            .slider-wrapper{
+                height: 750px;
+            }
+            .player-stats-grid{
+                grid-template-columns: 1fr;
+            }
+
+            .player-card{
+                padding: 1.5rem 1rem;
+            }
+
+            .player-image{
+                width: 120px;
+                height: 120px;
+            }
+
+            .player-name{
+                font-size: 1.5rem;
+            }
+
+            .player-team{
+                font-size: 1.1rem;
+            }
+
+            .slider-btn{
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+            }
+
+            .match-stats{
+                gap: 0.8rem;
+            }
+            
+            .match-stat{
+                min-width: 30px;
+                font-size:0.8rem;
+            }
+        }
+    </style>
+    </head>
+    <body>
+     <div class="bgwrapper">
+        <div class="slider-container">
+            <h1 class="slider-title animate__animated animate__fadeInDown">IPL 2026 Superstars</h1>
+            <div class="team-tabs">
+                <button class="team-tab active" data-team="all">All</button>
+                <button class="team-tab" data-team="csk">CSK</button>
+                <button class="team-tab" data-team="mi">MI</button>
+                <button class="team-tab" data-team="rcb">RCB</button>
+                <button class="team-tab" data-team="kkr">KKR</button>
+                <button class="team-tab" data-team="dc">DC</button>
+                <button class="team-tab" data-team="srh">SRH</button>
+                <button class="team-tab" data-team="pbks">PBKS</button>
+                <button class="team-tab" data-team="rr">RR</button>
+                <button class="team-tab" data-team="lsg">LSG</button>
+                <button class="team-tab" data-team="gt">GT</button>
+            </div>
+            
+            <div class="slider-wrapper">
+            <div class="slider">
+            </div>
+           </div>
+           <div class="slider-controls">
+            <button class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+            <div class="slider-dots"></div>
+            <button class="slider-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+           </div>
+        </div>
+     </div>    
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+     <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const players= [
+                {
+                    name: "Sanju Samson",
+                    team:"Chennai Super Kings",
+                    image:"team-players/sanju.png",
+                    teamLogo: "team-logo/csk.png",
+                    totalRuns: "477",
+                    totalSixes: "24",
+                    totalFours: "53",
+                    totalWickets:"NA",
+                    matches: [
+                        { opponent: "DC", runs: 115, fours:15, sixes:4, wickets:0, fantasy:'NA'},
+                        { opponent: "MI", runs: 101, fours: 10, sixes: 6, wickets:0, fantasy:'NA'},
+                        { opponent: "DC", runs: 87, fours: 7, sixes: 6, wickets:0, fantasy:'NA'},
+                ],
+                description:"Samson Season:Calm.Class.Chaos for Bowlers."
+                },
+               
+                {
+                    name:"Ryan Rickelton",
+                    team:"Mumbai Indians",
+                    image:"team-players/Ryan-Rickelton.png",
+                    teamLogo:"team-logo/mi.png",
+                    totalRuns:"448",
+                    totalSixes:"38",
+                    totalFours:"25",
+                    totalWickets:"NA",
+                    matches: [
+                        {opponent:"SRH", runs: 123, fours: 10, sixes: 8, wickets:0, fantasy:'NA'},
+                        {opponent:"LSG", runs: 83, fours: 6, sixes: 8, wickets:0, fantasy:'NA'},
+                        {opponent:"KKR", runs: 81, fours: 8, sixes: 4, wickets:0, fantasy:'NA'},
+                ],
+                description:"South African WK+Batsman which can smash according to situation."
+                },
+                {
+                    name:"Virat Kohli",
+                    team:"Royal Challengers Bengaluru",
+                    image:"team-players/Virat-Kohli.png",
+                    teamLogo:"team-logo/rcb.png",
+                    totalRuns:"675",
+                    totalSixes:"25",
+                    totalFours:"73",
+                    totalWickets:"NA",
+                    matches: [
+                        {opponent:"SRH", runs: 69, fours: 7, sixes: 2, wickets:0, fantasy:'NA'},
+                        {opponent:"CSK", runs: 28, fours: 2, sixes: 1, wickets:0, fantasy:'NA'},
+                        {opponent:"KKR", runs: 105, fours: 11, sixes: 3, wickets:0, fantasy:'NA'},
+                        {opponent:"PBKS", runs: 58, fours: 4, sixes: 3, wickets:0, fantasy:'NA'},
+                        {opponent:"GT (Final)", runs: 75, fours: 9, sixes: 3, wickets:0, fantasy:'NA'}
+                    ],
+                    description:"RCB's most impactful player of IPL 2026. Virat Kohli delivered a legendary season with 675 runs, including a match-winning unbeaten 75 in the final against Gujarat Titans, leading RCB to their second consecutive IPL title."
+                },
+                {
+                    name:"Angrish Raghubhanshi",
+                    team:"Kolkata Knight Riders",
+                    image:"team-players/Angrish-Raghubhanshi.png",
+                    teamLogo:"team-logo/kkr.png",
+                    totalRuns:"422",
+                    totalSixes:"17",
+                    totalFours:"40",
+                    totalWickets:"NA",
+                    matches: [
+                        {opponent:"GT", runs: 82, fours: 4, sixes: 7, wickets:0, fantasy:'NA'},
+                        {opponent:"MI", runs: 51, fours: 6, sixes: 2, wickets:0, fantasy:'NA'},
+                        {opponent:"SRH", runs: 59, fours: 5, sixes: 2, wickets:0, fantasy:'NA'},
+                        {opponent:"LSG", runs: 45, fours: 5, sixes: 2, wickets:0, fantasy:'NA'},
+                    ],
+                    description:"KKR's most consistent batter of IPL 2026. The young right-hander played mature innings throughout the season and emerged as one of the brightest young stars of the tournament."
+                },
+                {
+    name:"KL Rahul",
+    team:"Delhi Capitals",
+    image:"team-players/KL-Rahul.png",
+    teamLogo:"team-logo/dc.png",
+    totalRuns:"593",
+    totalSixes:"32",
+    totalFours:"49",
+    totalWickets:"NA",
+    matches: [
+        {opponent:"PBKS", runs: 152, fours: 16, sixes: 9,wickets:0, fantasy:'NA'},
+        {opponent:"GT", runs: 92, fours: 11, sixes: 4,wickets:0, fantasy:'NA'},
+        {opponent:"KKR", runs: 60, fours: 5, sixes: 4,wickets:0, fantasy:'NA'},
+        
+    ],
+    description:"DC's most consistent performer of IPL 2026. KL Rahul anchored the batting lineup with classy and stable innings, finishing as the highest run-scorer for Delhi Capitals and the backbone of their season."
+},
+                {
+                    name:"Heinrich Klaasen",
+                    team:"Sunrisers Hyderabad",
+                    image:"team-players/Heinrich-Klaasen.png",
+                    teamLogo:"team-logo/srh.png",
+                    totalRuns:"671",
+                    totalSixes:"31",
+                    totalFours:"49",
+                    totalWickets:"NA",
+                    matches: [
+                        {opponent:"MI", runs: 65, fours: 7, sixes: 4, wickets:0, fantasy:'NA'},
+                        {opponent:"CSK", runs: 59, fours: 6, sixes: 2, wickets:0, fantasy:'NA'},
+                        {opponent:"RCB", runs: 51, fours: 2, sixes: 5, wickets:0, fantasy:'NA'},
+                        {opponent:"PBKS", runs: 69, fours: 3, sixes: 4, wickets:0, fantasy:'NA'},
+                    ],
+                    description:"SRH's most reliable batter of IPL 2026. Heinrich Klaasen dominated the middle order with explosive finishing and consistent scoring, becoming the backbone of Sunrisers Hyderabad's batting lineup throughout the season."
+                },
+                {
+                    name:"Shreyas Iyer",
+                    team:"Punjab Kings",
+                    image:"team-players/Shreyas-Iyer.png",
+                    teamLogo:"team-logo/pbks.png",
+                    totalRuns:"512",
+                    totalSixes:"39",
+                    totalFours:"38",
+                    totalWickets:"NA",
+                    matches: [
+                        {opponent:"DC", runs: 71, fours: 3, sixes: 7, wickets:0, fantasy:'NA'},
+                        {opponent:"MI", runs: 66, fours: 5, sixes: 4, wickets:0, fantasy:'NA'},
+                        {opponent:"CSK", runs: 50, fours: 4, sixes: 3, wickets:0, fantasy:'NA'},
+                        {opponent:"LSG", runs:101, fours: 11, sixes: 5, wickets:0, fantasy:'NA'},
+                        {opponent:"RR", runs: 30, fours: 1, sixes: 1, wickets:0, fantasy:'NA'}
+                    ],
+                    description:"PBKS's most reliable batter of IPL 2026. Shreyas Iyer anchored the middle order with consistent high-impact innings, playing a key role in Punjab Kings' strong start to the season before their playoff exit."
+                },
+                {
+                    name:"Vaibhav Suryavanshi",
+                    team:"Rajasthan Royals",
+                    image:"team-players/Vaibhav-Suryavanshi.png",
+                    teamLogo:"team-logo/rr.png",
+                    totalRuns:"776",
+                    totalSixes:"72",
+                    totalFours:"55",
+                    totalWickets:"NA",
+                    matches: [
+                        {opponent:"SRH", runs: 103, fours: 5, sixes: 12, wickets:0, fantasy:'NA'},
+                        {opponent:"LSG", runs: 93, fours: 7, sixes: 10, wickets:0, fantasy:'NA'},
+                        {opponent:"GT", runs: 96, fours: 8, sixes: 7, wickets:0, fantasy:'NA'},
+                        {opponent:"SRH", runs: 97, fours: 6, sixes: 10, wickets:0, fantasy:'NA'},
+                        {opponent:"RCB", runs: 78, fours: 5, sixes: 8, wickets:0, fantasy:'NA'}
+                    ],
+                    description:"IPL 2026 MVP and Orange Cap winner. The 15-year-old RR opener scored 776 runs with a strike rate above 237 and smashed 72 sixes during a record-breaking season."
+                },
+                {
+                    name:"Mitchell Marsh",
+                    team:"Lucknow Super Giants",
+                    image:"team-players/Mitchell-Marsh.png",
+                    teamLogo:"team-logo/lsg.png",
+                    totalRuns:"563",
+                    totalSixes:"36",
+                    totalFours:"51",
+                    totalWickets:"NA",
+                    matches: [
+                        {opponent:"MI", runs: 44, fours: 4, sixes: 3, wickets:0, fantasy:'NA'},
+                        {opponent:"CSK", runs: 90, fours: 9, sixes: 7, wickets:0, fantasy:'NA'},
+                        {opponent:"RCB", runs: 111, fours: 9, sixes: 9, wickets:0, fantasy:'NA'},
+                    ],
+                    description:"LSG's most impactful batter of IPL 2026. Mitchell Marsh dominated the top order with powerful hitting and consistent starts, finishing as the team's highest run-scorer and backbone of their batting lineup."
+                },
+                {
+                    name:"Shubman Gill",
+                    team:"Gujarat Titans",
+                    image:"team-players/Shubman-Gill.png",
+                    teamLogo:"team-logo/gt.png",
+                    totalRuns:"732",
+                    totalSixes:"33",
+                    totalFours:"74",
+                    totalWickets:"NA",
+                    matches: [
+                        {opponent:"CSK", runs: 64, fours: 7, sixes: 3, wickets:0, fantasy:'NA'},
+                        {opponent:"KKR", runs: 86, fours: 8, sixes: 4, wickets:0, fantasy:'NA'},
+                        {opponent:"RCB", runs: 70, fours: 4, sixes: 5, wickets:0, fantasy:'NA'},
+                        {opponent:"KKR", runs: 104, fours: 15, sixes: 3, wickets:0, fantasy:'NA'}
+                    ],
+                    description:"GT's most consistent performer of IPL 2026. Shubman Gill led from the front with brilliant top-order batting, anchoring innings and scoring heavily throughout the season, finishing as the backbone of Gujarat Titans' campaign."
+                },
+            ];
+
+            const slider = document.querySelector('.slider');
+            const dotsContainer = document.querySelector('.slider-dots');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            const sliderWrapper = document.querySelector('.slider-wrapper');
+            const teamTabs = document.querySelectorAll('.team-tab');
+
+            let currentSlide = 0;
+            let filteredPlayers = [];
+            let currentFilter = 'all';
+            let isAnimating = false;
+
+            function initSlider() {
+                filterPlayersByTeam('all');
+                createPlayerCards();
+                updateSlider();
+                startAutoPlay();
+            }
+
+            function createPlayerCards() {
+                slider.innerHTML = '';
+                dotsContainer.innerHTML = '';
+
+                if (filteredPlayers.length === 0) {
+                    const noPlayersMsg = document.createElement('div');
+                    noPlayersMsg.className = 'no-players';
+                    noPlayersMsg.textContent = 'No players found for this team';
+                    slider.appendChild(noPlayersMsg);
+                    return;
+                }
+
+                filteredPlayers.forEach((player, index) => {
+                    const teamClass = getTeamClass(player.team);
+                    const card = document.createElement('div');
+                    card.className = `player-card ${teamClass}`;
+                    card.dataset.index = index;
+
+                    let matchItems = player.matches.slice(0, 5).map(match => `
+                    <div class="match-item">
+                        <div class="match-opponent">vs ${match.opponent}</div> 
+                        <div class="match-stats">
+                            <div class="match-stat">${match.runs}</div>
+                            <div class="match-stat">${match.fours}*4</div>
+                            <div class="match-stat">${match.sixes}*6</div>
+                            <div class="match-stat">${match.wickets}W</div>
+                            <div class="match-stat">${match.fantasy}</div>
+                        </div>
+                    </div>
+                    `).join('');
+
+                    card.innerHTML = `
+                    <img src="${player.image}" alt="${player.name}" class="player-image">
+                    <img src="${player.teamLogo}" alt="${player.team}" class="team-logo">
+                    <h2 class="player-name">${player.name}</h2>
+                    <h3 class="player-team">${player.team}</h3>
+                    
+                    <div class="player-stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">${player.totalRuns}</div>
+                            <div class="stat-label">Total Runs</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">${player.totalSixes}</div>
+                            <div class="stat-label">Total Sixes</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">${player.totalFours}</div>
+                            <div class="stat-label">Total Fours</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">${player.totalWickets}</div>
+                            <div class="stat-label">Total Wickets</div>
+                        </div>
+                    </div>
+                    
+                    <div class="player-matches">
+                        <div class="match-header">
+                            <div>Opponent</div>
+                            <div class="match-stats">
+                                <div style="min-width:40px">Runs</div>
+                                <div style="min-width:40px">4s</div>
+                                <div style="min-width:40px">6s</div>
+                                <div style="min-width:40px">Wkts</div>
+                                <div style="min-width:40px">FPTS</div>
+                            </div>
+                        </div>
+                        ${matchItems}
+                    </div>
+                    
+                    <p class="player-desc">${player.description}</p>
+                    `;
+
+                    slider.appendChild(card);
+
+                    const dot = document.createElement('div');
+                    dot.className = 'dot';
+                    dot.dataset.index = index;
+                    dot.addEventListener('click', () => goToSlide(index));
+                    dotsContainer.appendChild(dot);
+                });
+            }
+
+            function getTeamClass(teamName) {
+                if (teamName.includes("Chennai")) return "csk";
+                if (teamName.includes("Mumbai")) return "mi";
+                if (teamName.includes("Bengaluru")) return "rcb";
+                if (teamName.includes("Kolkata")) return "kkr";
+                if (teamName.includes("Delhi")) return "dc";
+                if (teamName.includes("Hyderabad")) return "srh";
+                if (teamName.includes("Punjab")) return "pbks";
+                if (teamName.includes("Rajasthan")) return "rr";
+                if (teamName.includes("Lucknow")) return "lsg";
+                if (teamName.includes("Gujarat")) return "gt";
+                return "";
+            }
+
+            function filterPlayersByTeam(team) {
+                currentFilter = team;
+                currentSlide = 0;
+
+                teamTabs.forEach(tab => {
+                    tab.classList.toggle('active', tab.dataset.team === team);
+                });
+                
+                if (team === 'all') {
+                    filteredPlayers = [...players];
+                } else {
+                    filteredPlayers = players.filter(player => {
+                        return getTeamClass(player.team) === team;
+                    });
+                }
+
+                createPlayerCards();
+                updateSlider(true);
+            }
+
+            function updateSlider(instant = false) {
+                if (filteredPlayers.length === 0) return;
+
+                currentSlide = Math.max(0, Math.min(currentSlide, filteredPlayers.length - 1));
+
+                if (instant) {
+                    slider.style.transition = 'none';
+                }
+                slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+                void slider.offsetWidth;
+
+                if (instant) {
+                    slider.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+                }
+
+                const dots = document.querySelectorAll('.dot');
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+
+                updateBackground();
+            }
+
+            function updateBackground() {
+                if (filteredPlayers.length === 0) {
+                    sliderWrapper.style.backgroundColor = '#fff';
+                    return;
+                }
+                const currentPlayer = filteredPlayers[currentSlide];
+                const teamClass = getTeamClass(currentPlayer.team);
+                const teamColor = getComputedStyle(document.documentElement).getPropertyValue(`--${teamClass}`);
+
+                if (typeof gsap !== 'undefined') {
+                    gsap.to(sliderWrapper, {
+                        backgroundColor: teamColor,
+                        duration: 0.8,
+                        ease: "power2.out"
+                    });
+                } else {
+                    sliderWrapper.style.backgroundColor = teamColor;
+                }
+            }
+
+            function goToSlide(index) {
+                if (isAnimating || index === currentSlide || index < 0 || index >= filteredPlayers.length) return;
+                currentSlide = index;
+                updateSlider();
+            }
+
+            function nextSlide() {
+                if (isAnimating || filteredPlayers.length === 0) return;
+                currentSlide = (currentSlide + 1) % filteredPlayers.length;
+                updateSlider();
+            }
+
+            function prevSlide() {
+                if (isAnimating || filteredPlayers.length === 0) return;
+                currentSlide = (currentSlide - 1 + filteredPlayers.length) % filteredPlayers.length;
+                updateSlider();
+            }
+
+            slider.addEventListener('transitionstart', () => {
+                isAnimating = true;
+            });
+
+            slider.addEventListener('transitionend', () => {
+                isAnimating = false;
+            });
+
+            teamTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    filterPlayersByTeam(tab.dataset.team);
+                });
+            });
+
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') nextSlide();
+                if (e.key === 'ArrowLeft') prevSlide();
+            });
+
+            let touchStartX = 0;
+            let touchEndX = 0;
+            let touchStartTime = 0;
+
+            sliderWrapper.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartTime = Date.now();
+            }, { passive: true });
+
+            sliderWrapper.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+            }, { passive: false });
+
+            sliderWrapper.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                const deltaX = touchEndX - touchStartX;
+                const deltaTime = Date.now() - touchStartTime;
+
+                if (Math.abs(deltaX) > 50 && deltaTime < 300) {
+                    if (deltaX > 0) {
+                        prevSlide();
+                    } else {
+                        nextSlide();
+                    }
+                }
+            }, { passive: true });
+
+            let autoPlayInterval;
+            function startAutoPlay() {
+                stopAutoPlay();
+                autoPlayInterval = setInterval(() => {
+                    if (!document.hidden) {
+                        nextSlide();
+                    }
+                }, 5000);
+            }
+
+            function stopAutoPlay() {
+                clearInterval(autoPlayInterval);
+            }
+
+            sliderWrapper.addEventListener('mouseenter', stopAutoPlay);
+            sliderWrapper.addEventListener('mouseleave', startAutoPlay);
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    stopAutoPlay();
+                } else {
+                    startAutoPlay();
+                }
+            });
+
+            initSlider();
+        });
+      </script>
+      </body>
+      </html>
